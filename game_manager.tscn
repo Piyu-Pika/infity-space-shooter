@@ -1,0 +1,57 @@
+[gd_scene load_steps=8 format=3 uid="uid://hy33y1rt1pjh"]
+
+[ext_resource type="Texture2D" uid="uid://c087dt0d8qfkf" path="res://assets/background.png" id="1_70yv6"]
+[ext_resource type="Script" uid="uid://noy8cckq3ssp" path="res://game_manager.gd" id="1_d5upp"]
+[ext_resource type="PackedScene" uid="uid://8fwclv8we6ji" path="res://entity/player/player.tscn" id="2_smx3j"]
+[ext_resource type="Texture2D" uid="uid://cs2gab2nq57ik" path="res://assets/boundry.png" id="3_o2178"]
+[ext_resource type="Script" uid="uid://emk0ny2lcnro" path="res://boundry.gd" id="5_shwjl"]
+[ext_resource type="Script" uid="uid://crgurkl86ngtc" path="res://enemy_spawner.gd" id="5_vk86k"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_smx3j"]
+size = Vector2(415.75, 10)
+
+[node name="GameManager" type="Node2D"]
+script = ExtResource("1_d5upp")
+
+[node name="BackgroundSprite" type="Sprite2D" parent="."]
+position = Vector2(202, 304)
+scale = Vector2(0.392578, 0.595703)
+texture = ExtResource("1_70yv6")
+
+[node name="Player" parent="." instance=ExtResource("2_smx3j")]
+position = Vector2(192, 575)
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(191, 533)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_smx3j")
+
+[node name="Boundry" type="Sprite2D" parent="Area2D"]
+position = Vector2(6.5, -2)
+scale = Vector2(1.13056, 1)
+texture = ExtResource("3_o2178")
+script = ExtResource("5_shwjl")
+
+[node name="EnemySpawner" type="Node2D" parent="."]
+script = ExtResource("5_vk86k")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="ScoreLabel" type="Label" parent="UI"]
+offset_left = 21.0
+offset_top = 1.0
+offset_right = 61.0
+offset_bottom = 24.0
+
+[node name="LivesLabel" type="Label" parent="UI"]
+offset_left = 164.0
+offset_top = 6.0
+offset_right = 204.0
+offset_bottom = 29.0
+
+[node name="LevelLabel" type="Label" parent="UI"]
+offset_left = 345.0
+offset_top = 4.0
+offset_right = 385.0
+offset_bottom = 27.0

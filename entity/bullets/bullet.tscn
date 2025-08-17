@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://djmwiappdkspi"]
+
+[ext_resource type="Script" uid="uid://bjlh85pnay5wy" path="res://entity/bullets/bullet.gd" id="1_c1b4u"]
+[ext_resource type="Texture2D" uid="uid://bl0xjfb15xxwu" path="res://assets/laserBullet.png" id="1_v7oki"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wrj3m"]
+size = Vector2(20, 26)
+
+[node name="Bullet" type="Node2D"]
+script = ExtResource("1_c1b4u")
+
+[node name="LaserBullet" type="Sprite2D" parent="."]
+position = Vector2(51, 35)
+scale = Vector2(0.455, 0.4475)
+texture = ExtResource("1_v7oki")
+
+[node name="laserArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="laserArea"]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_wrj3m")
