@@ -90,7 +90,7 @@ func _on_player_died():
 		respawn_player()
 
 func respawn_player():
-	var spawn_position = Vector2(192, 575)  # Default fallback
+	var spawn_position = Vector2(360, 1150)
 	
 	# Use spawn point if available
 	if player_spawn_point:

@@ -3,10 +3,9 @@ extends Node2D
 var speed = 200
 var direction = Vector2.DOWN
 var damage = 1
-var lifetime = 5.0  # How long explosion exists
+var lifetime = 8.0  # Increased lifetime for straight movement
 var screen_width = 400
 var screen_height = 600
-var margin = 25
 
 signal explosion_hit_player
 
@@ -15,15 +14,15 @@ func _ready():
 	if has_node("ExplosionArea"):
 		$ExplosionArea.area_entered.connect(_on_area_entered)
 	
-	# Add random movement pattern
-	direction.x = randf_range(-0.5, 0.5)  # Slight horizontal movement
-	direction.y = randf_range(0.3, 1.0)   # Mostly downward
-	speed = randf_range(150, 250)
+	# Set random direction - mostly downward with some horizontal variation
+	direction.x = randf_range(-0.8, 0.8)  # More horizontal variation
+	direction.y = randf_range(0.5, 1.0)   # Always moving down
+	speed = randf_range(120, 180)  # Slightly slower for better dodging
 	
-	# Normalize direction
+	# Normalize direction to maintain consistent speed
 	direction = direction.normalized()
 	
-	# Auto-destroy after lifetime
+	# Auto-destroy after lifetime (backup)
 	var timer = Timer.new()
 	timer.wait_time = lifetime
 	timer.one_shot = true
@@ -32,23 +31,16 @@ func _ready():
 	timer.start()
 
 func _process(delta):
-	# Move explosion
+	# Move explosion in straight line
 	position += direction * speed * delta
 	
-	# Bounce off screen boundaries like enemies
-	if position.x <= margin:
-		direction.x = abs(direction.x)
-		position.x = margin
-	elif position.x >= screen_width - margin:
-		direction.x = -abs(direction.x)
-		position.x = screen_width - margin
-	
-	if position.y <= margin:
-		direction.y = abs(direction.y)
-		position.y = margin
-	elif position.y >= screen_height - margin:
-		direction.y = -abs(direction.y)
-		position.y = screen_height - margin
+	# Remove explosion when it exits the screen boundaries
+	if position.y > screen_height + 50:  # Exit bottom
+		queue_free()
+	elif position.x < -50 or position.x > screen_width + 50:  # Exit sides
+		queue_free()
+	elif position.y < -50:  # Exit top (rare but possible)
+		queue_free()
 
 func _on_area_entered(area):
 	# Check if we hit the player

@@ -11,14 +11,16 @@ config_version=5
 [application]
 
 config/name="SpaceShooter"
-run/main_scene="uid://hy33y1rt1pjh"
+run/main_scene="uid://cye3mdgc81axl"
 config/features=PackedStringArray("4.4", "Mobile")
 config/icon="res://icon.svg"
 
 [display]
 
-window/size/viewport_width=400
-window/size/viewport_height=600
+window/size/viewport_width=720
+window/size/viewport_height=1280
+window/stretch/mode="viewport"
+window/stretch/aspect="expand"
 window/handheld/orientation=1
 
 [input]

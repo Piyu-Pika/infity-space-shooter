@@ -8,9 +8,9 @@ var spawn_positions = []
 signal enemy_spawned(enemy)
 
 func _ready():
-	# Define spawn positions across the screen width
-	for i in range(5):
-		spawn_positions.append(Vector2(50 + i * 75, -50))
+	# Updated spawn positions for larger screen
+	for i in range(8):  # More spawn points for wider screen
+		spawn_positions.append(Vector2(80 + i * 80, -50))
 
 func _process(delta):
 	spawn_timer -= delta

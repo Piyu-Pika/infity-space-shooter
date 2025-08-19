@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bl0xjfb15xxwu" path="res://assets/laserBullet.png" id="1_v7oki"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wrj3m"]
-size = Vector2(20, 26)
+size = Vector2(36, 37)
 
 [node name="Bullet" type="Node2D"]
 script = ExtResource("1_c1b4u")
@@ -17,5 +17,5 @@ texture = ExtResource("1_v7oki")
 [node name="laserArea" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="laserArea"]
-position = Vector2(0, 1)
+position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_wrj3m")

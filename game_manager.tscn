@@ -8,28 +8,30 @@
 [ext_resource type="Script" uid="uid://crgurkl86ngtc" path="res://enemy_spawner.gd" id="5_vk86k"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_smx3j"]
-size = Vector2(415.75, 10)
+size = Vector2(733.438, 37)
 
 [node name="GameManager" type="Node2D"]
+position = Vector2(5, 0)
 script = ExtResource("1_d5upp")
 
 [node name="BackgroundSprite" type="Sprite2D" parent="."]
-position = Vector2(202, 304)
-scale = Vector2(0.392578, 0.595703)
+position = Vector2(361, 655.501)
+scale = Vector2(0.724609, 1.28223)
 texture = ExtResource("1_70yv6")
 
 [node name="Player" parent="." instance=ExtResource("2_smx3j")]
-position = Vector2(192, 575)
+position = Vector2(355, 1217)
 
 [node name="Area2D" type="Area2D" parent="."]
-position = Vector2(191, 533)
+position = Vector2(366, 1100)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(7.28125, 0)
 shape = SubResource("RectangleShape2D_smx3j")
 
 [node name="Boundry" type="Sprite2D" parent="Area2D"]
-position = Vector2(6.5, -2)
-scale = Vector2(1.13056, 1)
+position = Vector2(6.24981, 0)
+scale = Vector2(2.04861, 1.575)
 texture = ExtResource("3_o2178")
 script = ExtResource("5_shwjl")
 
@@ -39,19 +41,37 @@ script = ExtResource("5_vk86k")
 [node name="UI" type="CanvasLayer" parent="."]
 
 [node name="ScoreLabel" type="Label" parent="UI"]
-offset_left = 21.0
-offset_top = 1.0
-offset_right = 61.0
-offset_bottom = 24.0
+anchors_preset = -1
+anchor_left = 0.096
+anchor_top = 0.075
+anchor_right = 0.235
+anchor_bottom = 0.12
+offset_left = -4.12
+offset_top = -2.0
+offset_right = -0.200012
+offset_bottom = -1.60001
+metadata/_edit_use_anchors_ = true
 
 [node name="LivesLabel" type="Label" parent="UI"]
-offset_left = 164.0
-offset_top = 6.0
-offset_right = 204.0
-offset_bottom = 29.0
+anchors_preset = -1
+anchor_left = 0.399
+anchor_top = 0.051
+anchor_right = 0.615
+anchor_bottom = 0.102
+offset_left = 44.72
+offset_top = 26.72
+offset_right = 45.2
+offset_bottom = 26.44
+metadata/_edit_use_anchors_ = true
 
 [node name="LevelLabel" type="Label" parent="UI"]
-offset_left = 345.0
-offset_top = 4.0
-offset_right = 385.0
-offset_bottom = 27.0
+anchors_preset = -1
+anchor_left = 0.849
+anchor_top = 0.028
+anchor_right = 0.981
+anchor_bottom = 0.069
+offset_left = -0.280029
+offset_top = 49.16
+offset_right = -0.320068
+offset_bottom = 48.68
+metadata/_edit_use_anchors_ = true

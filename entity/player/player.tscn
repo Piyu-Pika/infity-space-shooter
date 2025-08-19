@@ -4,18 +4,18 @@
 [ext_resource type="Script" uid="uid://dxrjjfncm400" path="res://entity/player/player.gd" id="1_e6ar1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e6ar1"]
-size = Vector2(48, 40)
+size = Vector2(128, 132)
 
 [node name="Player" type="Node2D"]
 script = ExtResource("1_e6ar1")
 
 [node name="shipSprite" type="Sprite2D" parent="."]
-position = Vector2(0, -1.90735e-06)
-scale = Vector2(0.143382, 0.121453)
+position = Vector2(-3.8147e-06, 9.24378e-06)
+scale = Vector2(0.313725, 0.20915)
 texture = ExtResource("1_4flbx")
 
 [node name="PlayerArea" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerArea"]
-position = Vector2(0, -4)
+position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_e6ar1")
